@@ -1,0 +1,27 @@
+ntext/AuthContext";
+
+function Header() {
+  const { user, logout } = useAuth();
+
+  return (
+    <header className="header">
+      <Link to="/" className="logo">SecureNet VPN</Link>
+
+      <nav>
+        <Link to="/shop">Магазин</Link>
+
+        {user && <Link to="/cabinet">Личный кабинет</Link>}
+
+        {user?.role === "admin" && <Link to="/admin">Админ-панель</Link>}
+
+        {!user ? (
+          <Link to="/login">Вход</Link>
+        ) : (
+          <button onClick={logout}>Выйти</button>
+        )}
+      </nav>
+    </header>
+  );
+}
+
+export default Header;
